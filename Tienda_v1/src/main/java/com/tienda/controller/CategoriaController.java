@@ -25,6 +25,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.Locale;
 import org.springframework.context.MessageSource;
 
+
 @Controller
 @RequestMapping("/categoria")
 public class CategoriaController {
@@ -97,4 +98,5 @@ public class CategoriaController {
         }
         return "redirect:/categoria/listado";
     }
+
 }

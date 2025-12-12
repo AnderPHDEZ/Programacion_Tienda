@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package com.tienda.controller;
 
 import com.tienda.domain.Producto;
@@ -29,6 +28,7 @@ import org.springframework.context.MessageSource;
 import com.tienda.domain.Producto;
 import com.tienda.service.ProductoService;
 import com.tienda.service.FirebaseStorageService;
+import java.util.List;
 import java.util.Locale;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.MessageSource;
@@ -40,6 +40,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 
 @Controller
 @RequestMapping("/producto")
@@ -113,5 +114,22 @@ public class ProductoController {
         }
         return "redirect:/producto/listado";
     }
+    
+    @GetMapping("/prueba/query3")
+public String consultaPrecios(
+        @RequestParam(name="precioInf", defaultValue="0") double precioInf,
+        @RequestParam(name="precioSup", defaultValue="9999999") double precioSup,
+        Model model) {
+
+    List<Producto> lista = productoService.findByPrecioBetweenOrderByDescripcion(precioInf, precioSup);
+    long total = productoService.contarPorPrecioEntre(precioInf, precioSup);
+
+    model.addAttribute("listaProductos", lista);
+    model.addAttribute("totalProductos", total);
+    model.addAttribute("precioInf", precioInf);
+    model.addAttribute("precioSup", precioSup);
+    return "/prueba/query3";
+}
 
 }
+

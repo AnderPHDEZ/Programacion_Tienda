@@ -27,7 +27,7 @@ public class FirebaseStorageService {
     final String rutaJsonFile = "firebase";
 
     //El nombre del archivo Json
-    final String archivoJsonFile = "techshop-4a730-firebase-adminsdk-fbsvc-e88537af32" + ".json";
+    final String archivoJsonFile = "caso1-4a730-firebase-adminsdk-fbsvc-e88537af32" + ".json";
 
     public String cargaImagen(MultipartFile archivoLocalCliente, String carpeta, Integer id) {
         try {
